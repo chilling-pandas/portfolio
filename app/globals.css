@@ -2,8 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* THEME — edit these values to restyle the whole site (space-separated RGB). */
-:root {
+/* DEFAULT THEME — dark emerald (space-separated RGB) */
+:root,
+[data-theme="dark"] {
   --bg: 9 10 11;
   --panel: 17 20 19;
   --line: 36 44 41;
@@ -14,10 +15,146 @@
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
-html { color-scheme: dark; }
-body { background: rgb(var(--bg)); color: rgb(var(--text)); font-family: var(--font-sans); }
-:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* PASTEL FRESCO THEME */
+[data-theme="pastel"] {
+  --bg: 214 214 208;
+  --panel: 255 255 255;
+  --line: 196 202 208;
+  --text: 24 27 29;
+  --muted: 80 88 94;
+  --accent: 13 148 106;
+}
+
+html {
+  color-scheme: dark;
+}
+html[data-theme="pastel"] {
+  color-scheme: light;
+  background-color: #cfd2cf;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ------------------------------------------------------------------ */
+/* AGED PAINTED-FRESCO SKY                                             */
+/* ------------------------------------------------------------------ */
+html[data-theme="pastel"] body {
+  background: transparent; /* the painting lives on ::before */
+}
+
+/* The painting: stacked layers, top → bottom */
+html[data-theme="pastel"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    /* 1. hairline cracks */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'%3E%3Cg fill='none' stroke='%233b322c' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M120 0 L128 90 L112 170 L126 260 L108 340' stroke-width='1.1' opacity='.38'/%3E%3Cpath d='M128 90 L170 130 L205 128' stroke-width='.8' opacity='.3'/%3E%3Cpath d='M126 260 L90 300 L70 352' stroke-width='.7' opacity='.28'/%3E%3Cpath d='M520 420 L560 470 L552 540 L590 610 L640 640' stroke-width='1' opacity='.34'/%3E%3Cpath d='M552 540 L500 560 L470 610' stroke-width='.7' opacity='.26'/%3E%3Cpath d='M760 120 L740 200 L770 280 L748 360' stroke-width='.9' opacity='.3'/%3E%3Cpath d='M300 700 L340 760 L330 840 L380 900' stroke-width='1' opacity='.32'/%3E%3Cpath d='M340 760 L410 770 L450 810' stroke-width='.7' opacity='.26'/%3E%3C/g%3E%3C/svg%3E"),
+    /* 2. white specks / stars */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700' viewBox='0 0 700 700'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='60' cy='80' r='1.4' opacity='.85'/%3E%3Ccircle cx='190' cy='40' r='1' opacity='.7'/%3E%3Ccircle cx='320' cy='150' r='1.6' opacity='.9'/%3E%3Ccircle cx='450' cy='60' r='1.1' opacity='.75'/%3E%3Ccircle cx='590' cy='130' r='1.5' opacity='.85'/%3E%3Ccircle cx='90' cy='260' r='1' opacity='.7'/%3E%3Ccircle cx='260' cy='310' r='1.3' opacity='.8'/%3E%3Ccircle cx='520' cy='290' r='1' opacity='.65'/%3E%3Ccircle cx='650' cy='360' r='1.4' opacity='.8'/%3E%3Ccircle cx='140' cy='450' r='1.2' opacity='.7'/%3E%3Ccircle cx='380' cy='480' r='1' opacity='.6'/%3E%3Ccircle cx='560' cy='540' r='1.3' opacity='.7'/%3E%3Ccircle cx='230' cy='620' r='1.1' opacity='.6'/%3E%3Ccircle cx='430' cy='660' r='1.2' opacity='.65'/%3E%3C/g%3E%3C/svg%3E"),
+    /* 3. fine stipple grain */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .27  0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    /* 4. mottled plaster / wash variation */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .98  0 0 0 0 .93  0 0 0 0 .88  0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    /* 5. soft vignette for an aged feel */
+    radial-gradient(ellipse 120% 100% at 50% 40%, transparent 55%, rgba(90, 76, 66, 0.18) 100%),
+    /* 6. the painted clouds (displaced + blurred blobs) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000' preserveAspectRatio='none'%3E%3Cfilter id='p' x='-25%25' y='-25%25' width='150%25' height='150%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='170'/%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3Crect width='1600' height='1000' fill='%23c4c9c4'/%3E%3Cg filter='url(%23p)'%3E%3Cellipse cx='260' cy='430' rx='380' ry='440' fill='%239db6ce'/%3E%3Cellipse cx='760' cy='120' rx='420' ry='190' fill='%23a9bccb'/%3E%3Cellipse cx='1400' cy='70' rx='300' ry='180' fill='%23a6b8c5'/%3E%3Cellipse cx='380' cy='170' rx='250' ry='150' fill='%23efc3a6'/%3E%3Cellipse cx='170' cy='640' rx='210' ry='160' fill='%23ebbf9f'/%3E%3Cellipse cx='1330' cy='330' rx='360' ry='280' fill='%23f7e9dc'/%3E%3Cellipse cx='1480' cy='560' rx='200' ry='170' fill='%23f0c2a4'/%3E%3Cellipse cx='1030' cy='780' rx='560' ry='270' fill='%23efc0a3'/%3E%3Cellipse cx='650' cy='700' rx='300' ry='200' fill='%23f3d6c0'/%3E%3Cellipse cx='480' cy='930' rx='360' ry='150' fill='%23b8ccd0'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:
+    900px 900px,
+    700px 700px,
+    300px 300px,
+    800px 800px,
+    100% 100%,
+    cover;
+  background-position: 0 0, 0 0, 0 0, 0 0, center, center;
+  background-repeat: repeat, repeat, repeat, repeat, no-repeat, no-repeat;
+}
+
+/* Worn wooden frame strip on the left edge (remove this block if unwanted) */
+html[data-theme="pastel"] body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(70, 56, 46, 0.35) 0%,
+      rgba(70, 56, 46, 0) 12%,
+      rgba(255, 255, 255, 0.25) 55%,
+      rgba(70, 56, 46, 0.3) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 100, 86, 0.06) 0 2px,
+      transparent 2px 7px
+    ),
+    linear-gradient(90deg, #cdb9a6, #e3d3c3 45%, #bba592);
+  box-shadow: 3px 0 10px -4px rgba(40, 30, 24, 0.35);
+}
+
+/* Frosted glass panels on the painting */
+html[data-theme="pastel"] .bg-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 10px 26px -12px rgba(24, 27, 29, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Let the painting show through: any layer using the flat --bg color
+   (Tailwind bg-bg, bg-bg/80, etc.) becomes transparent in pastel mode */
+html[data-theme="pastel"] #__next,
+html[data-theme="pastel"] #root,
+html[data-theme="pastel"] main,
+html[data-theme="pastel"] section,
+html[data-theme="pastel"] footer,
+html[data-theme="pastel"] [class*="bg-bg"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Navbar: light frosted glass over the painting instead of flat grey */
+html[data-theme="pastel"] header,
+html[data-theme="pastel"] nav {
+  background-color: rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Skills ticker (right to left, like a market board) */
 .ticker {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
@@ -28,14 +165,28 @@ body { background: rgb(var(--bg)); color: rgb(var(--text)); font-family: var(--f
   width: max-content;
   animation: ticker 45s linear infinite;
 }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
 
-/* If the visitor prefers reduced motion: no scrolling, just a wrapped list */
 @media (prefers-reduced-motion: reduce) {
-  .ticker { -webkit-mask-image: none; mask-image: none; }
-  .ticker-track { width: auto; flex-wrap: wrap; }
-  .ticker-dup, .ticker-rep { display: none; }
+  .ticker {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ticker-track {
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .ticker-dup,
+  .ticker-rep {
+    display: none;
+  }
 }
 
 /* 3D tilt cards */
@@ -50,11 +201,21 @@ body { background: rgb(var(--bg)); color: rgb(var(--text)); font-family: var(--f
   box-shadow: 0 12px 32px -14px rgb(var(--accent) / 0.4);
 }
 .tilt-glare {
-  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  opacity: 0; transition: opacity 0.25s ease;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / 0.16), transparent 60%);
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--accent) / 0.16),
+    transparent 60%
+  );
 }
-.tilt:hover .tilt-glare { opacity: 1; }
+.tilt:hover .tilt-glare {
+  opacity: 1;
+}
 
 /* Headline accent: slow green → cyan → blue shimmer */
 .gradient-text {
@@ -68,23 +229,46 @@ body { background: rgb(var(--bg)); color: rgb(var(--text)); font-family: var(--f
   box-decoration-break: clone;
   animation: gradient-shift 6s ease-in-out infinite;
 }
-@keyframes gradient-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
 
 /* Waving hand */
-.wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.6s ease-in-out infinite; }
-@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+.wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2.6s ease-in-out infinite;
+}
+@keyframes wave {
+  0%, 60%, 100% {
+    transform: rotate(0);
+  }
+  10%, 30% {
+    transform: rotate(14deg);
+  }
+  20%, 40% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
 
-/* Headline accent: cycles green → matte green → yellow → matte yellow → teal */
+/* Headline accent: green → matte green → yellow → matte yellow → teal
+   (fixed: the original had duplicate 20% keyframes that overrode each other) */
 .color-cycle {
   color: rgb(var(--accent));
   animation: color-cycle 5s ease-in-out infinite;
 }
 @keyframes color-cycle {
   0%, 100% { color: #10b981; } /* green */
-  20% { color: #32c87b; }       /* matte green */
-  40% { color: #edc00b; } 
-  20% { color: #44936a; }     /* yellow */
-  60% { color: #7e2d28; } 
-  20% { color: #a1782f; }     /* matte yellow */
+  20% { color: #44936a; }      /* matte green */
+  40% { color: #edc00b; }      /* yellow */
+  60% { color: #a1782f; }      /* matte yellow */
   80% { color: #0b9f8b; }      /* teal */
 }
