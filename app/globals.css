@@ -272,3 +272,53 @@ html[data-theme="pastel"] nav {
   60% { color: #a1782f; }      /* matte yellow */
   80% { color: #0b9f8b; }      /* teal */
 }
+
+/* Project tech stack horizontal marquee */
+.tech-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.tech-marquee__track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.375rem;
+  width: max-content;
+  animation: tech-scroll var(--duration, 18s) linear infinite;
+  animation-direction: var(--direction, normal);
+  will-change: transform;
+}
+
+.tech-marquee:hover .tech-marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes tech-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .tech-marquee__track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+}

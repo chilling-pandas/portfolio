@@ -56,6 +56,20 @@ export const projects: Project[] = [
     github: "https://github.com/chilling-pandas/EmpCore", // TODO
   },
   {
+    slug: "repolens",
+    title: "Repolens",
+    summary: "MCP server enabling AI assistants to search Python codebases semantically, trace function call sites, and analyze change impact locally or over HTTP.",
+    category: "AI / Developer Tools",
+    highlights: [
+      "Built an MCP server supporting both local stdio and remote HTTP modes for semantic Python code search, caller tracing, and blast-radius impact analysis.",
+      "Combined tree-sitter AST chunking, SQLite FTS5 BM25 search, and local bge-small embeddings with rank fusion, lifting recall@5 from 78% to 91% with ~8 ms median query latency across a 77-question Flask/FastAPI benchmark.",
+      "Reduced embedding time by 2.3x (96 s to 42 s) without quality loss by benchmarking function context truncation, and ruled out an alternative text representation that showed no gain.",
+      "Implemented remote mode security and async re-indexing with hashed API keys, per-caller rate limiting, folder sandboxing, and HMAC-verified GitHub webhooks backed by a background job queue, verified with Docker, cross-platform Linux/Windows CI, and 117 automated tests.",
+    ],
+    tech: ["Python", "Docker", "NumPy", "tree-sitter", "SQLite FTS5", "bge-small", "MCP"],
+    github: "https://github.com/chilling-pandas/Repolens",
+  },
+  {
     slug: "clinic-management",
     title: "Clinic Management System",
     summary: "Serverless web platform that automates token routing and patient queue management between doctors and receptionists.",
